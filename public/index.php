@@ -3,12 +3,12 @@
     <head>
         <meta charset="utf-8">
         <title>Accuil </title>
+        <link rel="stylesheet" href="assets/css/style.css">
     </head>
     <body>
         <header>
             <h1>Musée</h1>
             <p>Bienvenue au musée</p>
-            <a href="https://example.com">Un lien</a>
 
             <ul>
 
