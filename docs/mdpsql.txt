@@ -1,0 +1,48 @@
+CREATE TABLE IF NOT EXISTS `faits` (
+  `id_faits` int NOT NULL AUTO_INCREMENT,
+  `description_faits` text NOT NULL,
+  `annee_faits` date NOT NULL,
+  `est_ephemere` boolean NOT NULL,
+  `est_valide` boolean NOT NULL,
+  `ref_utilisateur` int NOT NULL,
+  `ref_theme` int NOT NULL,
+  `titre` varchar(50),
+  PRIMARY KEY (`id_faits`) ENGINE = InnoDB ;
+
+CREATE TABLE IF NOT EXISTS `utilisateur` (
+  `id_utilisateur` int NOT NULL AUTO_INCREMENT,
+  `nom` varchar(50) NOT NULL,
+  `prenom` varchar(50) NOT NULL,
+  `email` varchar(50) NOT NULL,
+  `mdp` varchar(50) NOT NULL,
+  PRIMARY KEY (`id_utilisateur`) ENGINE = InnoDB ;
+
+CREATE TABLE IF NOT EXISTS `theme` (
+  `id_theme` int NOT NULL AUTO_INCREMENT,
+  `nom` varchar(50) NOT NULL,
+  `description` text NOT NULL,
+  PRIMARY KEY (`id_theme`) ENGINE = InnoDB ;
+
+CREATE TABLE IF NOT EXISTS `auteur` (
+  `id_auteur` int NOT NULL AUTO_INCREMENT,
+  `nom` varchar(50) NOT NULL,
+  `prenom` varchar(50) NOT NULL,
+  `biographie` text NOT NULL,
+  PRIMARY KEY (`id_auteur`) ENGINE = InnoDB ;
+
+CREATE TABLE IF NOT EXISTS `realiser` (
+  `ref_auteur` int NOT NULL,
+  `ref_faits` int NOT NULL,
+  PRIMARY KEY (`ref_auteur, ref_faits`) ENGINE = InnoDB ;
+
+ALTER TABLE `realiser`
+  ADD CONSTRAINT `fk_realiser_auteur` FOREIGN KEY (`ref_auteur`) REFERENCES `auteur` (`id_auteur`),
+  ADD CONSTRAINT `fk_realiser_faits` FOREIGN KEY (`ref_faits`) REFERENCES `faits` (`id_faits`);
+
+
+ALTER TABLE `faits`
+  ADD CONSTRAINT `fk_faits_utilisateur` FOREIGN KEY (`ref_utilisateur`) REFERENCES `utilisateur` (`id_utilisateur`),
+  ADD CONSTRAINT `fk_faits_theme` FOREIGN KEY (`ref_theme`) REFERENCES `theme` (`id_theme`);
+
+
+
