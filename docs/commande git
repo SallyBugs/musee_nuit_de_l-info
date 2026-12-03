@@ -1,0 +1,38 @@
+Voilà, à copier-coller à chaque fois que tu veux envoyer ton travail (change juste le message) :
+git add .
+git commit -m "ton message ici"
+git pull --no-rebase --no-edit origin main
+git push origin main
+
+Et avant de commencer à coder :
+git pull --no-rebase --no-edit origin main
+
+récupérer le projet
+git clone https://github.com/PSEUDO/NOM-DU-REPO.git
+cd NOM-DU-REPO
+
+Une seule fois si Git te demande qui tu es
+git config --global user.name "Ton Nom"
+git config --global user.email "ton@email.com"
+
+Pour envoyer ton travail (à chaque fois)
+git status
+git add .
+git commit -m "ton message ici"
+git pull --no-rebase --no-edit origin main
+git push origin main
+
+Seulement s'il y a un conflit (vois avec les camarade)
+Corrige le fichier (supprime les lignes <<<<<<<, ======= et >>>>>>>), puis :
+git add .
+git commit -m "Résolution conflit"
+git push origin main
+
+Commandes utiles en cas de besoin
+git status                     # voir l'état
+git diff                       # voir tes modifs pas encore ajoutées
+git diff --staged              # voir ce qui est ajouté
+git log --oneline              # historique
+git restore --staged fichier   # retirer un fichier du add (modifs gardées)
+git restore fichier            # annuler tes modifs sur un fichier (perdues !)
+git revert ID_DU_COMMIT        # annuler un commit en en créant un nouveau
