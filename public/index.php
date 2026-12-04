@@ -1,61 +1,53 @@
+<?php
+require_once __DIR__ . "/../src/inclusions/fonctions.php";
+require_once __DIR__ . "/../src/traitement/indextraitement.php";
 
-<!DOCTYPE html>
-<html lang="fr">
-    <head>
-        <meta charset="utf-8">
-        <title>Accueil</title>
-        <link rel="stylesheet" href="assets/css/style.css">
-    </head>
+$titrePage = "Accueil";
+$pageActive = "index.php";
+require __DIR__ . "/../src/inclusions/header.php";
+?>
 
-    <body>
-        <header>
-            <h1>Musée</h1>
-            <p>Bienvenue au musée</p>
-            <a class="btn_connexion" href="connexion.php">Se connecter</a>
-            <nav>
-                <ul>
-                    <li><a class="nav" href="contact.php">Contact</a></li>
-                    <li><a class="nav" href="proposez.php">Proposez</a></li>
-                </ul>
-            </nav>
-        </header>
+<main>
+    <?php afficher_message_get([
+        "deconnexion_ok" => "Vous êtes déconnecté. À bientôt !",
+        "acces_refuse" => "Cette page est réservée aux administrateurs.",
+    ]); ?>
 
-        <main>
-            <div class="carte_group">
-                <div class="carte">
-                    <img src="images/muse_test.png" alt="Test 1">
-                    <h2>Test 1</h2>
-                    <p>Description du test 1</p>
-                </div>
+    <nav class="filtres" aria-label="Filtrer par salle">
+        <a class="filtre<?= $themeChoisi === 0 ? ' filtre_actif' : '' ?>" href="index.php">Toutes les salles</a>
+        <?php foreach ($themes as $theme) : ?>
+            <a class="filtre<?= $themeChoisi === (int) $theme["id_theme"] ? ' filtre_actif' : '' ?>"
+               href="index.php?theme=<?= (int) $theme["id_theme"] ?>"><?= e($theme["nom"]) ?></a>
+        <?php endforeach; ?>
+    </nav>
 
-                <div class="carte">
-                    <img src="images/muse_test2.jpeg" alt="Test 2">
-                    <h2>Test 2</h2>
-                    <p>Description du test 2</p>
-                </div>
+    <?php if (count($faits) === 0) : ?>
+        <p class="vide">Aucune invention exposée dans cette salle pour le moment.
+            <a href="proposez.php">Proposez-en une !</a></p>
+    <?php endif; ?>
 
-                <div class="carte">
-                    <img src="images/muse_test3.jpeg" alt="Test 3">
-                    <h2>Test 3</h2>
-                    <p>Description du test 3</p>
-                </div>
+    <div class="carte_group">
+        <?php foreach ($faits as $fait) : ?>
+            <article class="carte">
+                <a class="carte_lien" href="fait.php?id=<?= (int) $fait["id_faits"] ?>">
+                    <?php if ($fait["image"] !== null && $fait["image"] !== "") : ?>
+                        <img src="<?= e($fait["image"]) ?>" alt="<?= e($fait["titre"]) ?>">
+                    <?php else : ?>
+                        <div class="carte_sans_image" aria-hidden="true"><?= (int) $fait["annee_faits"] ?></div>
+                    <?php endif; ?>
+                    <h2><?= e($fait["titre"]) ?></h2>
+                </a>
+                <p class="carte_meta">
+                    <?= (int) $fait["annee_faits"] ?> · <?= e($fait["theme"]) ?>
+                    <?php if ($fait["est_ephemere"]) : ?> · <span class="badge">Éphémère</span><?php endif; ?>
+                </p>
+                <p><?= e($fait["description_faits"]) ?></p>
+                <?php if ($fait["auteurs"] !== null) : ?>
+                    <p class="carte_auteur">Par <?= e($fait["auteurs"]) ?></p>
+                <?php endif; ?>
+            </article>
+        <?php endforeach; ?>
+    </div>
+</main>
 
-                <div class="carte">
-                    <img src="images/muse_test4.jpeg" alt="Test 4">
-                    <h2>Test 3</h2>
-                    <p>Description du test 4</p>
-                </div>
-
-                <div class="carte">
-                    <img src="images/muse_test5.jpeg" alt="Test 5">
-                    <h2>Test 3</h2>
-                    <p>Description du test 5</p>
-                </div>
-            </div>
-        </main>
-
-        <footer>
-            <p> 2026 Musée - Tous droits réservés</p>
-        </footer>
-    </body>
-</html>
+<?php require __DIR__ . "/../src/inclusions/footer.php"; ?>

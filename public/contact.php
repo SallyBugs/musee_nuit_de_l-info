@@ -1,54 +1,90 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Contact - Musée</title>
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/style2.css">
-</head>
+<?php
+require_once __DIR__ . "/../src/inclusions/fonctions.php";
 
-<body>
-<header>
-    <h1>Musée</h1>
-    <p>Bienvenue au musée</p>
+$sujets = [
+    "question" => "Question",
+    "visite" => "Réserver une visite",
+    "autre" => "Autre",
+];
 
-    <nav>
-        <ul>
-            <li><a class="nav" href="index.php">Accueil</a></li>
-            <li><a class="nav" href="proposez.php">Proposez</a></li>
-        </ul>
-    </nav>
+$erreurs = [];
+$nom = "";
+$email = "";
+$sujet = "question";
+$message = "";
 
-    <a class="btn_connexion" href="connexion.php">Se connecter</a>
-</header>
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    // Je récupère
+    $nom = champ_post("nom");
+    $email = champ_post("email");
+    $sujet = champ_post("sujet");
+    $message = champ_post("message");
+
+    // Je valide
+    if (!csrf_valide()) {
+        $erreurs[] = "Session expirée, merci de renvoyer le formulaire.";
+    }
+    if ($nom === "" || mb_strlen($nom) > 50) {
+        $erreurs[] = "Le nom est obligatoire (50 caractères maximum).";
+    }
+    if (filter_var($email, FILTER_VALIDATE_EMAIL) === false || mb_strlen($email) > 100) {
+        $erreurs[] = "L'adresse e-mail n'est pas valide.";
+    }
+    if (!isset($sujets[$sujet])) {
+        $erreurs[] = "Le sujet choisi n'existe pas.";
+        $sujet = "question";
+    }
+    if ($message === "") {
+        $erreurs[] = "Le message est obligatoire.";
+    }
+
+    // J'utilise
+    if (count($erreurs) === 0) {
+        require_once __DIR__ . "/../src/bdd/connexion_bdd.php";
+        $requete = $pdo->prepare(
+            "INSERT INTO message_contact (nom, email, sujet, message) VALUES (:nom, :email, :sujet, :message)"
+        );
+        $requete->execute([
+            "nom" => $nom,
+            "email" => $email,
+            "sujet" => $sujet,
+            "message" => $message,
+        ]);
+        rediriger("contact.php?message=envoi_ok");
+    }
+}
+
+$titrePage = "Contact";
+$pageActive = "contact.php";
+require __DIR__ . "/../src/inclusions/header.php";
+?>
 
 <main class="form_page">
     <form class="form_box" action="contact.php" method="post">
         <h2>Contact</h2>
 
+        <?php afficher_message_get(["envoi_ok" => "Message envoyé, merci ! Nous te répondrons rapidement."]); ?>
+        <?php afficher_erreurs($erreurs); ?>
+        <?= champ_csrf() ?>
+
         <label for="nom">Nom</label>
-        <input type="text" id="nom" name="nom" required>
+        <input type="text" id="nom" name="nom" maxlength="50" value="<?= e($nom) ?>" required>
 
         <label for="email">Email</label>
-        <input type="email" id="email" name="email" required>
+        <input type="email" id="email" name="email" maxlength="100" value="<?= e($email) ?>" required>
 
         <label for="sujet">Sujet</label>
         <select id="sujet" name="sujet">
-            <option value="question">Question</option>
-            <option value="visite">Réserver une visite</option>
-            <option value="autre">Autre</option>
+            <?php foreach ($sujets as $valeur => $libelle) : ?>
+                <option value="<?= e($valeur) ?>" <?= $sujet === $valeur ? "selected" : "" ?>><?= e($libelle) ?></option>
+            <?php endforeach; ?>
         </select>
 
         <label for="message">Message</label>
-        <textarea id="message" name="message" required></textarea>
+        <textarea id="message" name="message" required><?= e($message) ?></textarea>
 
         <button type="submit">Envoyer</button>
     </form>
 </main>
 
-<footer>
-    <p>© 2026 Musée - Tous droits réservés</p>
-</footer>
-</body>
-</html>
+<?php require __DIR__ . "/../src/inclusions/footer.php"; ?>
