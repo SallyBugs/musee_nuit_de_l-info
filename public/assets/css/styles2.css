@@ -1,0 +1,388 @@
+.form_page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+}
+
+.form_box {
+    width: 100%;
+    max-width: 420px;
+    background: #f5efe4;
+    color: #2b2420;
+    padding: 35px 30px;
+    border: 12px solid #6b4f2a;
+    outline: 3px solid #c9a227;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+}
+
+.form_box h2 {
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+    color: #6b4f2a;
+}
+
+.form_box label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+}
+
+.form_box input,
+.form_box textarea,
+.form_box select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    font-family: inherit;
+    font-size: 1rem;
+    background: #fffaf2;
+    color: #2b2420;
+    border: 2px solid #b8a68a;
+    transition: 0.3s;
+}
+
+.form_box textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.form_box input:focus,
+.form_box textarea:focus,
+.form_box select:focus {
+    outline: none;
+    border-color: #c9a227;
+    box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.4);
+}
+
+.form_box button,
+.form_box input[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    font-family: inherit;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    background: #14110f;
+    color: #c9a227;
+    border: 2px solid #c9a227;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.form_box button:hover,
+.form_box button:focus,
+.form_box input[type="submit"]:hover,
+.form_box input[type="submit"]:focus {
+    background: #c9a227;
+    color: #14110f;
+}
+
+.form_lien {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.95rem;
+}
+
+.form_lien a {
+    color: #6b4f2a;
+    font-weight: bold;
+}
+
+.form_lien a:hover {
+    color: #c9a227;
+}
+
+.message_erreur,
+.message_succes {
+    padding: 12px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.message_erreur {
+    background: #f3d6d6;
+    color: #8b1e1e;
+    border-left: 5px solid #8b1e1e;
+}
+
+.message_succes {
+    background: #dcefd8;
+    color: #2d6a1f;
+    border-left: 5px solid #2d6a1f;
+}
+
+/* ---------- En-tête : titre cliquable, page active, zone compte ---------- */
+
+.titre_site {
+    color: inherit;
+    text-decoration: none;
+}
+
+.nav_active {
+    color: #c9a227;
+    border-color: #c9a227;
+}
+
+.zone_compte {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #d8cbb5;
+    font-style: italic;
+}
+
+.zone_compte .btn_connexion,
+a.zone_compte {
+    position: static;
+}
+
+button.btn_connexion {
+    background: transparent;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .zone_compte {
+        position: static;
+        justify-content: center;
+        margin-top: 20px;
+    }
+    a.zone_compte {
+        display: inline-block;
+    }
+}
+
+/* ---------- Accueil : filtres et cartes ---------- */
+
+.filtres {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.filtre {
+    color: #d8cbb5;
+    text-decoration: none;
+    padding: 6px 14px;
+    border: 1px solid #6b4f2a;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.filtre:hover,
+.filtre_actif {
+    background: #c9a227;
+    border-color: #c9a227;
+    color: #14110f;
+}
+
+.vide {
+    text-align: center;
+    font-style: italic;
+    margin-bottom: 30px;
+}
+
+.vide a,
+.lien_retour {
+    color: #c9a227;
+}
+
+.carte_lien {
+    color: inherit;
+    text-decoration: none;
+}
+
+.carte_sans_image {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    letter-spacing: 6px;
+    color: #c9a227;
+    background: #2b2420;
+    border: 1px solid #999;
+}
+
+.carte .carte_meta,
+.carte_meta {
+    font-style: normal;
+    font-size: 0.85rem;
+    color: #6b4f2a;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.carte .carte_auteur {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    font-style: normal;
+}
+
+.badge {
+    display: inline-block;
+    padding: 1px 8px;
+    font-size: 0.75rem;
+    background: #c9a227;
+    color: #14110f;
+    border-radius: 10px;
+    font-style: normal;
+}
+
+/* ---------- Fiche détaillée ---------- */
+
+.fiche {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.carte_fiche {
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+.carte_fiche img {
+    height: auto;
+    max-height: 450px;
+}
+
+.carte_fiche h3 {
+    margin: 20px 0 8px;
+    color: #6b4f2a;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.carte .fiche_texte {
+    font-style: normal;
+    text-align: left;
+    font-size: 1rem;
+}
+
+/* ---------- Formulaires : case à cocher ---------- */
+
+.form_box .case_a_cocher {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.form_box .case_a_cocher input {
+    width: auto;
+    margin: 0;
+}
+
+/* ---------- Administration ---------- */
+
+.admin {
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.admin h2 {
+    color: #c9a227;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin: 30px 0 15px;
+}
+
+.tableau_conteneur {
+    overflow-x: auto;
+}
+
+.admin table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #f5efe4;
+    color: #2b2420;
+}
+
+.admin th,
+.admin td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #b8a68a;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.admin th {
+    background: #6b4f2a;
+    color: #f5efe4;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.actions a {
+    color: #6b4f2a;
+    font-weight: bold;
+}
+
+.form_action {
+    display: inline;
+}
+
+.form_action button {
+    font-family: inherit;
+    padding: 5px 12px;
+    cursor: pointer;
+    border: 2px solid #6b4f2a;
+    background: #fffaf2;
+    color: #2b2420;
+}
+
+.form_action .btn_valider {
+    border-color: #2d6a1f;
+    color: #2d6a1f;
+}
+
+.form_action .btn_supprimer,
+.form_action .btn_supprimer_message {
+    border-color: #8b1e1e;
+    color: #8b1e1e;
+}
+
+.form_action button:hover {
+    filter: brightness(0.9);
+}
+
+.message_contact {
+    background: #f5efe4;
+    color: #2b2420;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    border-left: 5px solid #c9a227;
+}
+
+.message_contact p {
+    margin-bottom: 10px;
+}
+
+main > .message_succes,
+main > .message_erreur {
+    max-width: 800px;
+    margin: 0 auto 30px;
+}

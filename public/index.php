@@ -1,46 +1,53 @@
-<!DOCTYPE html>
-<html lang="fr">
-    <head>
-        <meta charset="utf-8">
-        <title>Accuil </title>
-        <link rel="stylesheet" href="assets/css/style.css">
-    </head>
-    <body>
-        <header>
-            <h1>Musée</h1>
-            <p>Bienvenue au musée</p>
+<?php
+require_once __DIR__ . "/../src/inclusions/fonctions.php";
+require_once __DIR__ . "/../src/traitement/indextraitement.php";
 
-            <ul>
+$titrePage = "Accueil";
+$pageActive = "index.php";
+require __DIR__ . "/../src/inclusions/header.php";
+?>
 
-                <li>
-                    <a href="page1.php">page1</a>
-                </li>
+<main>
+    <?php afficher_message_get([
+        "deconnexion_ok" => "Vous êtes déconnecté. À bientôt !",
+        "acces_refuse" => "Cette page est réservée aux administrateurs.",
+    ]); ?>
 
-                <li>
-                    <a href="page2.php">page2</a>
-                </li>
+    <nav class="filtres" aria-label="Filtrer par salle">
+        <a class="filtre<?= $themeChoisi === 0 ? ' filtre_actif' : '' ?>" href="index.php">Toutes les salles</a>
+        <?php foreach ($themes as $theme) : ?>
+            <a class="filtre<?= $themeChoisi === (int) $theme["id_theme"] ? ' filtre_actif' : '' ?>"
+               href="index.php?theme=<?= (int) $theme["id_theme"] ?>"><?= e($theme["nom"]) ?></a>
+        <?php endforeach; ?>
+    </nav>
 
-                <li>
-                    <a href="page3.php">page3</a>
-                </li>
-            </ul>
+    <?php if (count($faits) === 0) : ?>
+        <p class="vide">Aucune invention exposée dans cette salle pour le moment.
+            <a href="proposez.php">Proposez-en une !</a></p>
+    <?php endif; ?>
 
-            <table>
-                <tr>
-                    <td>
-                        <img src="test1" alt="test1">
-                        <p>test1</p>
-                    </td>
-                    <td>
-                        <img src="test2" alt="test2">
-                        <p>test2</p>
-                    </td>
-                    <td>
-                        <img src="test3" alt="test3">
-                        <p>test3</p>
-                    </td>
-                </tr>
-            </table>
-        </header>
-    </body>
-</html>
+    <div class="carte_group">
+        <?php foreach ($faits as $fait) : ?>
+            <article class="carte">
+                <a class="carte_lien" href="fait.php?id=<?= (int) $fait["id_faits"] ?>">
+                    <?php if ($fait["image"] !== null && $fait["image"] !== "") : ?>
+                        <img src="<?= e($fait["image"]) ?>" alt="<?= e($fait["titre"]) ?>">
+                    <?php else : ?>
+                        <div class="carte_sans_image" aria-hidden="true"><?= (int) $fait["annee_faits"] ?></div>
+                    <?php endif; ?>
+                    <h2><?= e($fait["titre"]) ?></h2>
+                </a>
+                <p class="carte_meta">
+                    <?= (int) $fait["annee_faits"] ?> · <?= e($fait["theme"]) ?>
+                    <?php if ($fait["est_ephemere"]) : ?> · <span class="badge">Éphémère</span><?php endif; ?>
+                </p>
+                <p><?= e($fait["description_faits"]) ?></p>
+                <?php if ($fait["auteurs"] !== null) : ?>
+                    <p class="carte_auteur">Par <?= e($fait["auteurs"]) ?></p>
+                <?php endif; ?>
+            </article>
+        <?php endforeach; ?>
+    </div>
+</main>
+
+<?php require __DIR__ . "/../src/inclusions/footer.php"; ?>
