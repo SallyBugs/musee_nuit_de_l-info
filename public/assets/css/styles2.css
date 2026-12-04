@@ -1,0 +1,117 @@
+.form_page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+}
+
+.form_box {
+    width: 100%;
+    max-width: 420px;
+    background: #f5efe4;
+    color: #2b2420;
+    padding: 35px 30px;
+    border: 12px solid #6b4f2a;
+    outline: 3px solid #c9a227;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+}
+
+.form_box h2 {
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+    color: #6b4f2a;
+}
+
+.form_box label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+}
+
+.form_box input,
+.form_box textarea,
+.form_box select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    font-family: inherit;
+    font-size: 1rem;
+    background: #fffaf2;
+    color: #2b2420;
+    border: 2px solid #b8a68a;
+    transition: 0.3s;
+}
+
+.form_box textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.form_box input:focus,
+.form_box textarea:focus,
+.form_box select:focus {
+    outline: none;
+    border-color: #c9a227;
+    box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.4);
+}
+
+.form_box button,
+.form_box input[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    font-family: inherit;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    background: #14110f;
+    color: #c9a227;
+    border: 2px solid #c9a227;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.form_box button:hover,
+.form_box button:focus,
+.form_box input[type="submit"]:hover,
+.form_box input[type="submit"]:focus {
+    background: #c9a227;
+    color: #14110f;
+}
+
+.form_lien {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.95rem;
+}
+
+.form_lien a {
+    color: #6b4f2a;
+    font-weight: bold;
+}
+
+.form_lien a:hover {
+    color: #c9a227;
+}
+
+.message_erreur,
+.message_succes {
+    padding: 12px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.message_erreur {
+    background: #f3d6d6;
+    color: #8b1e1e;
+    border-left: 5px solid #8b1e1e;
+}
+
+.message_succes {
+    background: #dcefd8;
+    color: #2d6a1f;
+    border-left: 5px solid #2d6a1f;
+}

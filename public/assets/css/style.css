@@ -124,3 +124,35 @@ footer {
     color: #a89a85;
     font-size: 0.9rem;
 }
+
+header {
+    position: relative;
+}
+
+.btn_connexion {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: #c9a227;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    padding: 10px 20px;
+    border: 2px solid #c9a227;
+    transition: 0.3s;
+}
+
+.btn_connexion:hover,
+.btn_connexion:focus {
+    background: #c9a227;
+    color: #14110f;
+}
+
+@media (max-width: 600px) {
+    .btn_connexion {
+        position: static;
+        display: inline-block;
+        margin-top: 20px;
+    }
+}
